@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PreviewDiff from '../../components/PreviewDiff.astro';
 import { getNotes, formatDate, readingMinutes } from '../../lib';
 
 export async function getStaticPaths() {
@@ -24,4 +25,5 @@ const { Content } = await render(note);
       <Content />
     </div>
   </article>
+  <PreviewDiff id={note.id} />
 </Base>
