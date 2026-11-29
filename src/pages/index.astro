@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { getNotes, formatDate, SITE } from '../lib';
+const notes = await getNotes();
+---
+<Base>
+  <p class="intro">{SITE.description}</p>
+  {notes.length === 0 ? (
+    <p>The first note is on its way.</p>
+  ) : (
+    <ul class="note-list">
+      {notes.map((n) => (
+        <li>
+          <a href={`/notes/${n.id}`}>
+            <h2>{n.data.title}</h2>
+            <p>{n.data.description}</p>
+            <div class="meta">
+              {formatDate(n.data.date)}
+              {n.data.draft && <span class="draft-badge"> · DRAFT</span>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</Base>
