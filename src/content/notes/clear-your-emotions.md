@@ -11,13 +11,17 @@ Do you believe in horoscopes? They say Virgos are introverted overthinkers. If t
 
 I think about everything that bothers me. My head is a chess match played on 50 boards at once. And every move opens 50 more boards in 50 parallel realities.
 
+And don't think that's a superpower. It's not easy to live with. It's also why I keep wanting to write huge life strategies: a mind like this wants to lay everything out.
+
 And you know what? My nervous system doesn't always handle it. Sometimes my emotions simply say: *enough.*
 
 That's why sleep matters so much to me.
 
 ## Clarity is something I do
 
-When clarity became the main pillar of my life, I started practising it. Not as a nice idea. As something I actually do when it gets hard.
+Clarity didn't become the main pillar of my life overnight. For years I wrote beautiful missions and big plans. Then one day it came down to something much simpler: weed the garden.
+
+Since then I practise it. Not as a nice idea. As something I actually do when it gets hard.
 
 In practice it's simple. You step away from the noise. Paper or a file on your laptop. You switch on a cold realist and start asking yourself questions.
 
@@ -26,6 +30,8 @@ In practice it's simple. You step away from the noise. Paper or a file on your l
 You probably know this feeling. Anxiety in your stomach that rises into your chest and takes over. It turns you to stone. You know what you should be doing, and you just can't move.
 
 That's how I woke up today.
+
+Funny thing: I didn't even want to run. No YouTube, no films, which is usually where I hide.
 
 So I sat down, opened Bear, and typed one question:
 
@@ -70,6 +76,12 @@ This time the wave came, and I didn't go with it.
 Nothing had stopped. I remembered my goals. I remembered clarity. And I kept going.
 
 ## What I took from it
+
+For the first time I felt I understand what "dealing with your emotions" actually means.
+
+I'd tried before. I wrote in my journal: what does this emotion mean, where does it come from. It never really worked.
+
+This time it was just questions and honest answers. And they get you to clarity fast. Where you are. What matters. You sync back up with your goals, and the fear goes: what now, where do I go, I've lost myself.
 
 Not every wave of anxiety is a message about your life. Sometimes it's last night's drink and a bad night's sleep.
 
