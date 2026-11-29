@@ -1,26 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getNotes, formatDate, SITE } from '../lib';
+import NoteList from '../components/NoteList.astro';
+import { getNotes } from '../lib';
 const notes = await getNotes();
 ---
 <Base>
-  <p class="intro">{SITE.description}</p>
-  {notes.length === 0 ? (
-    <p>The first note is on its way.</p>
-  ) : (
-    <ul class="note-list">
-      {notes.map((n) => (
-        <li>
-          <a href={`/notes/${n.id}`}>
-            <h2>{n.data.title}</h2>
-            <p>{n.data.description}</p>
-            <div class="meta">
-              {formatDate(n.data.date)}
-              {n.data.draft && <span class="draft-badge"> · DRAFT</span>}
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
-  )}
+  <section class="intro">
+    <h1>Field notes from one real attempt to take life seriously.</h1>
+    <p class="lead">Money, growth and clear thinking. No courses, no quick fixes.</p>
+  </section>
+  <section>
+    <div class="section-label">Notes</div>
+    <NoteList notes={notes} />
+  </section>
 </Base>

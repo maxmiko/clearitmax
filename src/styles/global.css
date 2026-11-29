@@ -1,92 +1,89 @@
+/* Clear it, Max — вариант B · Light из Claude Design (29.11.2026).
+   Спокойно и чисто: системный шрифт, светло-серый фон, графит, без цветовых акцентов. */
 :root {
-  --bg: #faf8f4;
-  --text: #1d1c1a;
-  --muted: #6b675f;
-  --line: #e4dfd5;
-  --accent: #2f5d50;
-  --quote-bg: #f0ece3;
-  --serif: 'Source Serif 4 Variable', Georgia, serif;
-  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+  --bg: #f8f8f9;
+  --ink: #2c2c2f;
+  --muted: #76767c;
+  --rule: #dedee2;
+  --q-bg: #efeff1;
+  --a-bg: #e6e6ea;
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* растёт вместе с экраном */
+  --body: 17px; --lead: 18px; --h1: 29px; --h2: 21px; --item: 21px;
+  --col: 680px; --gap: 40px; --pgap: 18px; --h2m: 20px;
+  --pad-x: 20px; --head-pad: 16px 20px; --main-pad: 32px 20px 8px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161615;
-    --text: #e8e5df;
-    --muted: #9a958b;
-    --line: #2c2b28;
-    --accent: #8cc2b0;
-    --quote-bg: #1f1f1d;
-  }
+@media (min-width: 720px) {
+  :root { --body: 18px; --lead: 19px; --h1: 34px; --h2: 22px; --item: 22px; --col: 700px; --gap: 48px; --pgap: 20px;
+          --pad-x: 40px; --head-pad: 22px 40px; --main-pad: 48px 40px 8px; }
 }
+@media (min-width: 1100px) {
+  :root { --body: 19px; --h1: 40px; --pad-x: 0px; --head-pad: 26px 0; --main-pad: 64px 0 8px; }
+}
+@media (min-width: 1600px) {
+  :root { --body: 21px; --lead: 21px; --h1: 46px; --h2: 25px; --item: 24px; --col: 780px; --gap: 60px; --pgap: 24px; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.6;
-  font-optical-sizing: auto;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
-main, .site-header, .site-footer {
-  max-width: 38rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-a { color: var(--accent); text-underline-offset: 0.15em; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 0.15em; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.wrap { display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+.site-header, main, .site-footer { width: 100%; max-width: var(--col); }
+
 .site-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding-top: 1.5rem;
-  padding-bottom: 2.5rem;
-  font-family: var(--sans);
-  font-size: 0.95rem;
+  padding: var(--head-pad);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--rule);
 }
-.site-header a { color: var(--text); text-decoration: none; }
-.logo { font-weight: 650; letter-spacing: -0.01em; }
-.site-footer {
-  margin-top: 5rem;
-  padding-bottom: 2.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-}
+@media (min-width: 1100px) { .site-header { max-width: var(--col); } }
+.logo { font-weight: 600; font-size: 17px; text-decoration: none; }
+.site-header nav { display: flex; gap: 22px; }
+.site-header nav a { text-decoration: none; color: var(--muted); padding: 2px 0; border-bottom: 1px solid transparent; }
+.site-header nav a[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+main { padding: var(--main-pad); display: flex; flex-direction: column; gap: var(--gap); }
+
+h1 { margin: 0; font-size: var(--h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+.lead { margin: 0; color: var(--muted); font-size: var(--lead); line-height: 1.55; }
+.intro { display: flex; flex-direction: column; gap: 14px; }
+
+.section-label { font-weight: 600; font-size: 15px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.note-list { list-style: none; margin: 0; padding: 0; }
+.note-list a { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+.note-title { font-size: var(--item); font-weight: 600; line-height: 1.3; }
+.note-list a:hover .note-title { text-decoration: underline; text-underline-offset: 0.15em; }
+.note-date { color: var(--muted); font-size: 15px; }
+.draft { font-weight: 600; }
+
+.article { display: flex; flex-direction: column; gap: var(--pgap); }
+.article-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.back { font-size: 15px; color: var(--muted); }
+.meta { color: var(--muted); font-size: 15px; }
+
+.prose { display: flex; flex-direction: column; gap: var(--pgap); }
+.prose > * { margin: 0; }
+.prose h2 { margin-top: var(--h2m); font-size: var(--h2); line-height: 1.3; font-weight: 600; }
+/* Ответ себе — плашка потемнее; вопрос (жирный) — посветлее */
+.prose blockquote { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--a-bg); }
+.prose blockquote:has(strong) { background: var(--q-bg); }
+.prose blockquote p { margin: 0; }
+.prose blockquote strong { font-weight: 600; }
+.prose > p:last-child > em:only-child { font-style: normal; font-weight: 600; }
+.signature { font-weight: 600; }
+
+.site-footer { padding: 24px var(--pad-x) 96px; color: var(--muted); font-size: 15px; }
 .site-footer a { color: inherit; }
-
-h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
-h1 { font-size: 2.1rem; margin: 0 0 0.5rem; font-weight: 650; }
-h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; font-weight: 620; }
-p { margin: 0 0 1.1rem; }
-
-.meta {
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 0.85rem;
-  margin-bottom: 2.25rem;
-}
-
-/* Вопрос себе и честный ответ — красная линия журнала */
-.prose blockquote {
-  margin: 1.75rem 0;
-  padding: 1rem 1.25rem;
-  background: var(--quote-bg);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-  font-size: 1.15rem;
-  line-height: 1.45;
-}
-.prose blockquote p:last-child { margin-bottom: 0; }
-.prose em:only-child { color: var(--muted); }
-.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
-
-.intro { font-size: 1.25rem; color: var(--muted); margin-bottom: 3rem; }
-.note-list { list-style: none; padding: 0; margin: 0; }
-.note-list li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
-.note-list a { color: var(--text); text-decoration: none; }
-.note-list h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
-.note-list p { margin: 0; color: var(--muted); font-size: 1rem; }
-.note-list .meta { margin: 0.5rem 0 0; }
-.draft-badge { color: #b4542d; font-weight: 600; }

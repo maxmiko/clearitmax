@@ -11,12 +11,17 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 <Base title={note.data.title} description={note.data.description} type="article">
-  <article class="prose">
-    <h1>{note.data.title}</h1>
-    <div class="meta">
-      {formatDate(note.data.date)} · {readingMinutes(note.body ?? '')} min read
-      {note.data.draft && <span class="draft-badge"> · DRAFT</span>}
+  <article class="article">
+    <header class="article-head">
+      <a href="/notes" class="back">← All notes</a>
+      <h1>{note.data.title}</h1>
+      <div class="meta">
+        {formatDate(note.data.date)} · {readingMinutes(note.body ?? '')} min read
+        {note.data.draft && <span class="draft"> · Draft</span>}
+      </div>
+    </header>
+    <div class="prose">
+      <Content />
     </div>
-    <Content />
   </article>
 </Base>

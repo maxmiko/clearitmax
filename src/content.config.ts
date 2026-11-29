@@ -8,6 +8,9 @@ const notes = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    // Вопрос себе, вокруг которого заметка (показываем в списке и на полях)
+    question: z.string().optional(),
+    topic: z.string().default('Clarity'),
     // draft: true — видно в `npm run dev`, на проде не публикуется
     draft: z.boolean().default(false),
   }),

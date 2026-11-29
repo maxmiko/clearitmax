@@ -2,7 +2,9 @@
 title: Clear your emotions
 description: Anxiety woke me up and froze me. One honest question showed it wasn't fear this time — it was last night.
 date: 2026-11-29
-draft: true
+question: What exactly is happening to you right now?
+topic: Clarity
+draft: false
 ---
 
 Do you believe in horoscopes? They say Virgos are introverted overthinkers. If that's true, I'm a Virgo to the bone.
@@ -16,6 +18,8 @@ That's why sleep matters so much to me.
 ## Clarity is something I do
 
 When clarity became the main pillar of my life, I started practising it. Not as a nice idea. As something I actually do when it gets hard.
+
+In practice it's simple. You step away from the noise. Paper or a file on your laptop. You switch on a cold realist and start asking yourself questions.
 
 ## This morning
 
@@ -31,13 +35,15 @@ I started describing it. The knot in my stomach. The pressure in my chest.
 
 And while I was writing, the answer showed up on its own:
 
-> **You drank yesterday. You slept badly. You're sleepy. And you've already had a coffee.**
+> You drank yesterday. You slept badly. You're sleepy. And you've already had a coffee.
 
 This time it wasn't fear. It wasn't something deep I had to dig out. It was plain physiology: not enough sleep, a nervous system running under tension. Everything else was just the consequence.
 
 ## What I did next
 
-TODO: what Max did after.
+Nothing dramatic. I finished the conversation with myself, and the fog cleared.
+
+Nothing had stopped. I remembered my goals. I remembered clarity. And I got on with the day.
 
 ## What I took from it
 

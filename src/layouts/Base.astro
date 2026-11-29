@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
 import '../styles/global.css';
 import { SITE } from '../lib';
 
@@ -10,8 +8,11 @@ interface Props {
   type?: 'website' | 'article';
 }
 const { title, description = SITE.description, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — field notes on clarity, money and growth`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string) =>
+  (href === '/' ? path === '/' : path === href || path.startsWith(href + '/')) ? 'page' : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -25,21 +26,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#f8f8f9" />
   </head>
   <body>
-    <header class="site-header">
-      <a href="/" class="logo">Clear it, Max</a>
-      <nav><a href="/about">About</a></nav>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <p>Field notes, written slowly. <a href="/rss.xml">RSS</a></p>
-    </footer>
+    <div class="wrap">
+      <header class="site-header">
+        <a href="/" class="logo">Clear it, Max</a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={current('/')}>Home</a>
+          <a href="/notes" aria-current={current('/notes')}>Notes</a>
+          <a href="/about" aria-current={current('/about')}>About</a>
+        </nav>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        Clear it, Max · clearitmax.com · <a href="/rss.xml">RSS</a>
+      </footer>
+    </div>
   </body>
 </html>
