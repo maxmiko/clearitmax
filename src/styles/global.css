@@ -1,18 +1,18 @@
 /* ============================================================
    Clear it, Max — editorial field-notes journal
-   Красная линия = вопросы себе. Туман → ясность = анимация заголовков.
+   Красная (графитовая) линия = вопросы себе. Туман → ясность = анимация заголовков.
    ============================================================ */
 
 :root {
-  --paper: #f4f2ed;
-  --paper-2: #ebe8e1;
-  --ink: #141311;
-  --ink-2: #3a3731;
-  --muted: #6e685d;
-  --rule: #d8d4ca;
-  --accent: #4175fc;
-  --accent-soft: rgba(65, 117, 252, 0.08);
-  --accent-ink: #2f5de8;
+  --paper: #f4f3ef;
+  --paper-2: #ebe9e3;
+  --ink: #1b1a18;
+  --ink-2: #3e3d39;
+  --muted: #77746d;
+  --rule: #dddad2;
+  --accent: #1b1a18;
+  --accent-soft: rgba(27, 26, 24, 0.035);
+  --accent-ink: #5a5853;
 
   --display: 'Instrument Serif', 'Times New Roman', serif;
   --serif: 'Newsreader Variable', Georgia, serif;
@@ -24,15 +24,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12110f;
-    --paper-2: #1b1a17;
-    --ink: #ece6da;
-    --ink-2: #cfc8ba;
-    --muted: #948d80;
-    --rule: #2e2c27;
-    --accent: #7a9dff;
-    --accent-soft: rgba(122, 157, 255, 0.10);
-    --accent-ink: #8eabff;
+    --paper: #141413;
+    --paper-2: #1c1c1a;
+    --ink: #e8e6e0;
+    --ink-2: #c8c5be;
+    --muted: #8f8c85;
+    --rule: #2d2c2a;
+    --accent: #e8e6e0;
+    --accent-soft: rgba(255, 255, 255, 0.03);
+    --accent-ink: #a9a6a0;
   }
 }
 
@@ -64,9 +64,9 @@ body::before {
   body::before { mix-blend-mode: screen; opacity: 0.12; }
 }
 
-::selection { background: var(--accent); color: var(--paper); }
-a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--accent); }
+::selection { background: var(--paper-2); color: var(--ink); }
+a { color: inherit; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--ink-2); text-decoration-color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .skip { position: absolute; left: -9999px; }
@@ -90,9 +90,16 @@ a:hover { color: var(--accent); }
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  border-bottom: 1px solid var(--ink);
   position: relative;
 }
+.masthead::after, .colophon::before {
+  content: '';
+  position: absolute;
+  left: var(--gutter); right: var(--gutter);
+  border-top: 1px solid var(--ink);
+}
+.masthead::after { bottom: 0; }
+.colophon::before { top: 0; }
 .wordmark {
   font-family: var(--display);
   font-size: 1.65rem;
@@ -188,7 +195,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .focus-label { color: var(--muted); }
 .focus-quality h3 em { color: var(--accent); }
 .redacted {
-  background: var(--ink);
+  background: var(--muted);
+  opacity: 0.35;
   color: transparent;
   padding: 0 0.15em;
   border-radius: 2px;
@@ -220,7 +228,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   margin: 0;
   transition: color 0.2s;
 }
-.note-item a:hover h2 { color: var(--accent); }
+.note-item a:hover h2 { font-style: italic; }
 .note-dek { margin: 0.75rem 0 0.75rem; color: var(--ink-2); font-size: 1.05rem; max-width: 34rem; }
 .note-q {
   margin: 0; padding-left: 1rem; border-left: 2px solid var(--accent);
@@ -287,7 +295,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   font-family: var(--mono); font-size: 0.8rem; color: var(--accent-ink);
   display: block; margin-bottom: 0.4rem;
 }
-/* Красная линия: вопрос себе и честный ответ */
+/* Красная (графитовая) линия: вопрос себе и честный ответ */
 .prose blockquote {
   position: relative;
   margin: 2.25rem 0;
@@ -300,7 +308,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .prose blockquote::before {
   content: '';
   position: absolute; left: 0; top: 0; bottom: 0;
-  width: 3px; background: var(--accent);
+  width: 1px; background: var(--ink);
 }
 .prose blockquote strong { font-weight: 400; }
 .prose blockquote p { margin: 0; }
@@ -372,7 +380,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   max-width: var(--max);
   margin: clamp(4rem, 10vw, 8rem) auto 0;
   padding: 2.5rem var(--gutter);
-  border-top: 1px solid var(--ink);
+  position: relative;
 }
 .colophon-line {
   font-family: var(--display);
