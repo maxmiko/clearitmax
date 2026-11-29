@@ -31,6 +31,8 @@ You probably know this feeling. Anxiety in your stomach that rises into your che
 
 That's how I woke up today.
 
+Funny thing: I didn't even want to run. No YouTube, no films, which is usually where I hide.
+
 So I sat down, opened Bear, and typed one question:
 
 > **What exactly is happening to you right now? What do you feel?**
@@ -74,6 +76,12 @@ This time the wave came, and I didn't go with it.
 Nothing had stopped. I remembered my goals. I remembered clarity. And I kept going.
 
 ## What I took from it
+
+For the first time I felt I understand what "dealing with your emotions" actually means.
+
+I'd tried before. I wrote in my journal: what does this emotion mean, where does it come from. It never really worked.
+
+This time it was just questions and honest answers. And they get you to clarity fast. Where you are. What matters. You sync back up with your goals, and the fear goes: what now, where do I go, I've lost myself.
 
 Not every wave of anxiety is a message about your life. Sometimes it's last night's drink and a bad night's sleep.
 
