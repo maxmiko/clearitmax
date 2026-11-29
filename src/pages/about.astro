@@ -1,88 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import Focus from '../components/Focus.astro';
 ---
 <Base title="About" description="At 35 I realised my life hadn't changed since I was 25. This journal is what I'm doing about it.">
-  <section class="about-hero">
-    <p class="kicker rise">About · Max</p>
-    <h1 class="defog">At 35 I realised my life hadn't changed since I was <em>25.</em></h1>
-  </section>
-
-  <section class="chapter">
-    <p class="chapter-label">Chapter I<b>The search</b></p>
+  <article class="article">
+    <header class="article-head"><h1>About</h1></header>
     <div class="prose">
-      <p>Not for lack of trying. For years I was looking for <em>the</em> book. <em>The</em> course. The one that would finally switch something on.</p>
-      <p>Tony Robbins, then Stephen Covey, then Brian Tracy. Every one of them lit me up. The ideas were contagious. I'd read, get inspired, make plans.</p>
-      <p>And every three to five years I ended up in the same place. Tired. Disappointed. Sure that everyone else was doing better and my life was in ruins.</p>
-      <ul class="loop" aria-label="The loop">
-        <li>New book</li><li class="arrow">→</li>
-        <li>Inspired</li><li class="arrow">→</li>
-        <li>Big plans</li><li class="arrow">→</li>
-        <li class="hit">Same place</li><li class="arrow">↺</li>
-      </ul>
-      <p>Still, I never believed that this was all I could do. I always felt I was meant for something bigger.</p>
-    </div>
-  </section>
+      <p>At 35 I realised my life hadn't changed since I was 25.</p>
+      <p>Not for lack of trying. For years I was looking for <em>the</em> book. <em>The</em> course. Tony Robbins, then Stephen Covey, then Brian Tracy. Every one of them lit me up.</p>
+      <p>And every three to five years I ended up in the same place. Tired. Disappointed. Sure that everyone else was doing better and my life was in ruins. Still, I never believed this was all I could do. I always felt I was meant for something bigger.</p>
 
-  <section class="chapter">
-    <p class="chapter-label">Chapter II<b>Pushing harder</b></p>
-    <div class="prose">
-      <p>So this past year I decided to fix everything in one go.</p>
-      <p>Up early. Gym. I quit the office and started working for myself. I got angry at myself and forced myself to act.</p>
+      <h2>Pushing harder</h2>
+      <p>So this past year I decided to fix everything in one go. Up early. Gym. I quit the office and started working for myself. I got angry at myself and forced myself to act.</p>
       <p>Quitting the office was the right call. I'm happier for it.</p>
       <p>The pushing wasn't. I rolled back. For weeks I didn't even want to think about putting pressure on myself.</p>
-      <blockquote><p>Pressure works for a month. Then it sends you the bill.</p></blockquote>
-    </div>
-  </section>
 
-  <section class="chapter">
-    <p class="chapter-label">Chapter III<b>Then I actually sat down</b></p>
-    <div class="prose">
-      <p>Not with a book. With myself.</p>
-      <p>How much willpower do I really have? How does my nervous system react to sharp changes? What are my hang-ups and weak spots?</p>
-      <p>I decided to grow <em>with</em> all of that, not against it. Slowly, but without stopping. My nervous system doesn't take sudden turns well. It takes long, steady movement.</p>
-      <p>And if a goal stops mattering at some point, I drop it without a gram of regret and keep going.</p>
-    </div>
-  </section>
+      <h2>Then I actually sat down</h2>
+      <p>Not with a book. With myself. How much willpower do I really have? How does my nervous system react to sharp changes? What are my hang-ups and weak spots?</p>
+      <p>I decided to grow <em>with</em> all of that, not against it. Slowly, but without stopping. And if a goal stops mattering at some point, I drop it without a gram of regret and keep going.</p>
 
-  <section class="chapter">
-    <p class="chapter-label">Chapter IV<b>Two goals, one quality</b></p>
-    <div class="prose">
+      <h2>Two goals, one quality</h2>
       <p>Of course, the next wave of motivation came anyway. I hadn't had a real break in over a year, and I got the urge to write down my entire life strategy. Every answer to every question, all in one place.</p>
-      <p>It boiled down to much less.</p>
-      <blockquote><p>Two goals. One quality: clarity.</p></blockquote>
-    </div>
-  </section>
+      <p>It boiled down to much less: two goals and one quality. Clarity. Money is the first goal I write about here.</p>
+      <p>Clarity means knowing why I got up this morning and what I'm doing. What to do when I'm not chosen. When a business fails. When my own head turns against me. Which questions to ask myself.</p>
+      <p>In practice it's simple. I step away from the noise, open a file, switch on a cold realist and ask: what exactly is happening right now? Then I answer honestly. When it gets foggy: clear it, Max.</p>
 
-  <Focus />
-
-  <section class="chapter">
-    <p class="chapter-label">Chapter V<b>What clarity means to me</b></p>
-    <div class="prose">
-      <p>Knowing why I got up this morning. What I'm doing, and why.</p>
-      <p>What to do when I'm not chosen. When a business fails. When my own head turns against me.</p>
-      <p>How to talk to myself. Which questions to ask.</p>
-      <p>In practice it's simple and unglamorous. I step away from the noise, open a file, switch on a cold realist and ask: <em>what exactly is happening right now?</em> Then I answer honestly.</p>
-      <p>That's the idea behind the name. It's not a rule that my whole life runs on. It's the red line that runs through it. When it gets foggy: <em>clear it, Max.</em></p>
-    </div>
-  </section>
-
-  <section class="chapter">
-    <p class="chapter-label">Chapter VI<b>What this journal is</b></p>
-    <div class="prose">
+      <h2>What this is</h2>
+      <p>This isn't a how-to. I don't sell anything and I don't promise fast results. Changing your life is slow and hard, and I'll say so when it is.</p>
       <p>Each note is one real event: what happened, what I understood, what changed. With the honest questions I asked myself along the way.</p>
-      <div class="isnt">
-        <div class="no">
-          <h3>It isn't</h3>
-          <ul><li>A how-to</li><li>A course</li><li>Quick results</li><li>Something for sale</li></ul>
-        </div>
-        <div>
-          <h3>It is</h3>
-          <ul><li>A journal</li><li>Real events</li><li>Honest questions</li><li>Slow and hard</li></ul>
-        </div>
-      </div>
-      <p style="margin-top:2rem">One thing I'm sure of by now: reading changes nothing. Only doing does.</p>
+      <p>One thing I'm sure of by now: reading changes nothing. Only doing does.</p>
       <p class="signature">— Max</p>
     </div>
-  </section>
+  </article>
 </Base>

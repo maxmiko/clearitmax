@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getNotes } from '../../lib';
+const notes = await getNotes();
+---
+<Base title="Notes" description="All field notes, newest first.">
+  <section class="intro">
+    <h1>Notes</h1>
+    <p class="lead">One real event per note: what happened, what I understood, what changed.</p>
+  </section>
+  <section>
+    <NoteList notes={notes} />
+  </section>
+</Base>

@@ -1,56 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import Focus from '../components/Focus.astro';
-import { getNotes, formatDate } from '../lib';
+import NoteList from '../components/NoteList.astro';
+import { getNotes } from '../lib';
 const notes = await getNotes();
 ---
 <Base>
-  <section class="hero">
-    <div>
-      <p class="kicker rise">Field notes · Vol. 1</p>
-      <h1 class="defog">Clear it,<br /><em>Max.</em></h1>
-      <p class="lede rise d2">
-        A journal of one real attempt to take life seriously. Money, growth and clear thinking,
-        written from the inside, one event at a time. Not another how-to.
-      </p>
-    </div>
-    <aside class="method rise d3" aria-label="The method">
-      <p class="kicker">The method</p>
-      <ol>
-        <li><span><strong>Pause.</strong>Step away from the noise. Paper or a file.</span></li>
-        <li><span><strong>Ask.</strong>What exactly is happening? What do I feel?</span></li>
-        <li><span><strong>Answer like a cold realist.</strong>Honestly. Then act.</span></li>
-      </ol>
-    </aside>
+  <section class="intro">
+    <h1>Field notes from one real attempt to take life seriously.</h1>
+    <p class="lead">Money, growth and clear thinking. No courses, no quick fixes.</p>
   </section>
-
-  <Focus />
-
-  <section class="notes" aria-labelledby="notes-title">
-    <p class="kicker" id="notes-title">Latest notes</p>
-    {notes.length === 0 ? (
-      <p class="empty">The first note is on its way.</p>
-    ) : (
-      <ul class="note-list">
-        {notes.map((n) => (
-          <li class="note-item">
-            <a href={`/notes/${n.id}`}>
-              <span class="note-num">No. {n.number}</span>
-              <div>
-                <h2>{n.data.title}</h2>
-                <p class="note-dek">{n.data.description}</p>
-                <span class="meta">
-                  {formatDate(n.data.date)} · {n.data.topic}
-                  {n.data.draft && <span class="draft-badge"> · Draft</span>}
-                </span>
-              </div>
-              {n.data.question && (
-                <p class="note-q"><span>The question</span>{n.data.question}</p>
-              )}
-            </a>
-          </li>
-        ))}
-      </ul>
-    )}
+  <section>
+    <div class="section-label">Notes</div>
+    <NoteList notes={notes} />
   </section>
 </Base>

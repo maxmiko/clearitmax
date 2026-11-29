@@ -35,7 +35,7 @@ I started describing it. The knot in my stomach. The pressure in my chest.
 
 And while I was writing, the answer showed up on its own:
 
-> **You drank yesterday. You slept badly. You're sleepy. And you've already had a coffee.**
+> You drank yesterday. You slept badly. You're sleepy. And you've already had a coffee.
 
 This time it wasn't fear. It wasn't something deep I had to dig out. It was plain physiology: not enough sleep, a nervous system running under tension. Everything else was just the consequence.
 

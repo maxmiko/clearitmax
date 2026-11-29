@@ -1,0 +1,22 @@
+---
+import { formatDate } from '../lib';
+interface Props { notes: Awaited<ReturnType<typeof import('../lib').getNotes>> }
+const { notes } = Astro.props;
+---
+{notes.length === 0 ? (
+  <p class="lead">The first note is on its way.</p>
+) : (
+  <ul class="note-list">
+    {notes.map((n) => (
+      <li>
+        <a href={`/notes/${n.id}`}>
+          <span class="note-title">{n.data.title}</span>
+          <span>{n.data.description}</span>
+          <span class="note-date">
+            {formatDate(n.data.date)}{n.data.draft && <span class="draft"> · Draft</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
