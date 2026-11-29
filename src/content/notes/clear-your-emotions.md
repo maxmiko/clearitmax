@@ -45,6 +45,28 @@ Once I'd asked myself those questions, everything suddenly fell into place.
 
 I didn't fight the feeling. I stepped out of it. It was physiology, not a verdict on my life, so I simply waited for it to pass. I lived through it.
 
+## How it used to go
+
+That's new for me.
+
+Before, I didn't have that moment. Nobody inside me said:
+
+> **Stop. What's happening, Max? Remember what actually matters to you.**
+
+I'd fall into the feeling and stay there. Not for a day. For weeks. Months. In a way, for years.
+
+Like a wood chip in the sea. Wherever the wave went, I went.
+
+I spent 15 years in an office job with no real future. Not because I loved it. Because I was afraid. Afraid I wouldn't find anything else. Afraid I wasn't good enough. And that kind of fear is easy to see from the outside, and easy to use.
+
+The same fear followed me into relationships. I held back because I didn't have this yet, or that, or the next thing.
+
+It wasn't that I was weak. I just couldn't step out of the frame.
+
+## This time
+
+This time the wave came, and I didn't go with it.
+
 Nothing had stopped. I remembered my goals. I remembered clarity. And I kept going.
 
 ## What I took from it
