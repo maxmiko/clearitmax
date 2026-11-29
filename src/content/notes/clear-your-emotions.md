@@ -41,9 +41,11 @@ This time it wasn't fear. It wasn't something deep I had to dig out. It was plai
 
 ## What I did next
 
-Nothing dramatic. I finished the conversation with myself, and the fog cleared.
+Once I'd asked myself those questions, everything suddenly fell into place.
 
-Nothing had stopped. I remembered my goals. I remembered clarity. And I got on with the day.
+I didn't fight the feeling. I stepped out of it. It was physiology, not a verdict on my life, so I simply waited for it to pass. I lived through it.
+
+Nothing had stopped. I remembered my goals. I remembered clarity. And I kept going.
 
 ## What I took from it
 
