@@ -11,13 +11,17 @@ Do you believe in horoscopes? They say Virgos are introverted overthinkers. If t
 
 I think about everything that bothers me. My head is a chess match played on 50 boards at once. And every move opens 50 more boards in 50 parallel realities.
 
+And don't think that's a superpower. It's not easy to live with. It's also why I keep wanting to write huge life strategies: a mind like this wants to lay everything out.
+
 And you know what? My nervous system doesn't always handle it. Sometimes my emotions simply say: *enough.*
 
 That's why sleep matters so much to me.
 
 ## Clarity is something I do
 
-When clarity became the main pillar of my life, I started practising it. Not as a nice idea. As something I actually do when it gets hard.
+Clarity didn't become the main pillar of my life overnight. For years I wrote beautiful missions and big plans. Then one day it came down to something much simpler: weed the garden.
+
+Since then I practise it. Not as a nice idea. As something I actually do when it gets hard.
 
 In practice it's simple. You step away from the noise. Paper or a file on your laptop. You switch on a cold realist and start asking yourself questions.
 
