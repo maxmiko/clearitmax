@@ -1,0 +1,45 @@
+---
+// Только для превью Vercel: подсвечивает блоки заметки, которых нет в версии на main.
+// Максиму не нужно перечитывать всё сверху — видно только правки.
+interface Props { id: string }
+const { id } = Astro.props;
+const isPreview = process.env.VERCEL_ENV === 'preview' || process.env.PREVIEW_DIFF === '1';
+const src = `https://raw.githubusercontent.com/maxmiko/clearitmax/main/src/content/notes/${id}.md`;
+---
+{isPreview && (
+  <>
+    <style is:global>
+      .pd-changed { background: #fff3b0; box-shadow: -10px 0 0 #fff3b0, 10px 0 0 #fff3b0; border-radius: 4px; }
+      .pd-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+        display: flex; gap: 10px; align-items: center; padding: 8px 10px 8px 16px; border-radius: 999px;
+        background: #2c2c2f; color: #f8f8f9; font: 600 14px/1 var(--font); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+      .pd-bar button { font: inherit; border: 0; border-radius: 999px; padding: 8px 14px; background: #fff3b0; color: #2c2c2f; cursor: pointer; }
+    </style>
+    <script is:inline define:vars={{ src }}>
+      (async () => {
+        const norm = (t) => t.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, '-')
+          .replace(/^[>#\s]+/gm, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+        let old = new Set();
+        try {
+          const r = await fetch(src);
+          if (r.ok) {
+            const body = (await r.text()).replace(/^---[\s\S]*?---/, '');
+            body.split(/\n\s*\n/).forEach((b) => old.add(norm(b)));
+          }
+        } catch (e) {}
+        const els = [...document.querySelectorAll('.prose > p, .prose > h2, .prose > blockquote, .prose > ul, .prose > ol')];
+        const changed = els.filter((el) => !old.has(norm(el.textContent)));
+        changed.forEach((el) => el.classList.add('pd-changed'));
+        const bar = document.createElement('div');
+        bar.className = 'pd-bar';
+        bar.innerHTML = changed.length ? `Changed: ${changed.length} <button type="button">Next ↓</button>` : 'No changes vs live';
+        document.body.appendChild(bar);
+        let i = -1;
+        bar.querySelector('button')?.addEventListener('click', () => {
+          i = (i + 1) % changed.length;
+          changed[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      })();
+    </script>
+  </>
+)}
