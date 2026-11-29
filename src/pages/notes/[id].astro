@@ -5,18 +5,42 @@ import { getNotes, formatDate, readingMinutes } from '../../lib';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  return notes.map((note, i) => ({
+    params: { id: note.id },
+    props: { note, newer: notes[i - 1], older: notes[i + 1] },
+  }));
 }
-const { note } = Astro.props;
+const { note, newer, older } = Astro.props;
 const { Content } = await render(note);
 ---
-<Base title={note.data.title} description={note.data.description} type="article">
-  <article class="prose">
-    <h1>{note.data.title}</h1>
-    <div class="meta">
-      {formatDate(note.data.date)} · {readingMinutes(note.body ?? '')} min read
-      {note.data.draft && <span class="draft-badge"> · DRAFT</span>}
-    </div>
-    <Content />
-  </article>
+<Base title={note.data.title} description={note.data.description} type="article" progress>
+  <header class="article-head">
+    <p class="kicker rise">Note No. {note.number} · {note.data.topic}</p>
+    <h1 class="defog">{note.data.title}</h1>
+    <p class="dek rise d2">{note.data.description}</p>
+  </header>
+
+  <div class="article-body">
+    <aside class="margin">
+      <div class="margin-inner">
+        <dl>
+          <dt>No.</dt><dd>{note.number}</dd>
+          <dt>Date</dt><dd>{formatDate(note.data.date)}</dd>
+          <dt>Read</dt><dd>{readingMinutes(note.body ?? '')} min</dd>
+          {note.data.draft && (<><dt>Status</dt><dd class="draft-badge">Draft</dd></>)}
+        </dl>
+        {note.data.question && (
+          <p class="note-q"><span>The question</span>{note.data.question}</p>
+        )}
+      </div>
+    </aside>
+
+    <article class="prose dropcap">
+      <Content />
+      <nav class="article-foot" aria-label="More notes">
+        {older ? <a href={`/notes/${older.id}`}>← {older.data.title}</a> : <a href="/">← All notes</a>}
+        {newer ? <a href={`/notes/${newer.id}`}>{newer.data.title} →</a> : <a href="/about">Who writes this →</a>}
+      </nav>
+    </article>
+  </div>
 </Base>

@@ -1,6 +1,10 @@
 ---
-import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { SITE } from '../lib';
 
@@ -8,10 +12,12 @@ interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  progress?: boolean;
 }
-const { title, description = SITE.description, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const { title, description = SITE.description, type = 'website', progress = false } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — field notes on clarity, money and growth`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
@@ -25,21 +31,36 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.title} />
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
-    <header class="site-header">
-      <a href="/" class="logo">Clear it, Max</a>
-      <nav><a href="/about">About</a></nav>
+    {progress && <div class="progress" aria-hidden="true"></div>}
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a href="/" class="wordmark">Clear it, <em>Max</em><span class="dot">.</span></a>
+      <nav aria-label="Main">
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Notes</a>
+        <a href="/about" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+        <a href="/rss.xml">RSS</a>
+      </nav>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
-    <footer class="site-footer">
-      <p>Field notes, written slowly. <a href="/rss.xml">RSS</a></p>
+    <footer class="colophon">
+      <p class="colophon-line">When it gets foggy, <em>clear it.</em></p>
+      <div class="colophon-meta">
+        <span>Field notes since November 2026</span>
+        <span>No ads · No courses · No quick fixes</span>
+        <span><a href="/about">About</a> · <a href="/rss.xml">RSS</a></span>
+      </div>
     </footer>
   </body>
 </html>

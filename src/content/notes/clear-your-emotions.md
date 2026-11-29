@@ -2,6 +2,8 @@
 title: Clear your emotions
 description: Anxiety woke me up and froze me. One honest question showed it wasn't fear this time — it was last night.
 date: 2026-11-29
+question: What exactly is happening to you right now?
+topic: Clarity
 draft: false
 ---
 
