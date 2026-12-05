@@ -3,6 +3,11 @@
 Публичный журнал Максима «Clear it, Max». Бриф, решения и сырые тезисы живут в **приватном** репозитории
 `~/personal/life-strategy` (`drafts/site-brief.md`, `decisions.md`). Сюда — только готовый английский текст.
 
+- **Перед любой работой с текстами сначала прочитать** (там часы обсуждений с Максимом; память этого проекта их не видит):
+  `~/personal/life-strategy/decisions.md` (строки про журнал, с 17.11), `drafts/site-brief.md`, `drafts/voice.md`,
+  `drafts/README.md` (категории), `material/README.md` + `material/*` (его рассуждения для статей),
+  `journal/2026-11-22.md`, `2026-11-28.md`, `2026-11-29.md` и память `~/.claude/projects/-Users-maksimmisenko-personal-life-strategy/memory/`
+  (`project-public-journal-gate.md`, `feedback-editor-workflow-clearitmax.md`, `project-clearitmax-site.md`).
 - **Репозиторий публичный.** Никаких русских тезисов, дневника, личных данных, сумм дохода (доход — только индексом, старт = 100).
 - Статья = `src/content/notes/<slug>.md`. Пока `draft: true`, она видна в `npm run dev`, но не на проде.
 - **СТРОГО: журнал — только описание практики.** Путь человека к своим целям: что реально сделал и что вышло.
