@@ -32,7 +32,9 @@ Responsibility is a key word for me, and I took it from Stephen Covey. For years
 
 ## Model 2: fix your thinking first
 
-Around 27 or 28 I began to suspect it was all about thinking. Thinking comes before action, right?
+Around 27 or 28 I began to suspect it was all about thinking. First comes the thought, then the action. So if I didn't have what I wanted, I was acting wrong. And I was acting wrong because I was thinking wrong.
+
+I'm a programmer by trade, so this made perfect sense to me. Code has bugs. Systems slow down. Find the bugs, fix them, and everything will run fine.
 
 That was another trap. Work on your mind, read, take courses, meet the right people, and in three to five years you'll start acting like a machine.
 
@@ -43,6 +45,10 @@ So I chased the thought away. One more book. One more course. One more YouTube v
 No.
 
 At 35 I remembered a line that people credit to Einstein, probably wrongly: if you always do what you've always done, you'll always get what you've always got. I looked at my life. It hadn't changed since I was 25. Whoever said it was right, damn it. The price was just too high.
+
+I did understand some things in those years, even a few principles. But understanding something doesn't mean you do it. And doing it doesn't mean your thinking has changed.
+
+What I didn't see then: nobody stops you from living in the meantime. You can go after what you want and keep feeding your head with new ideas and biographies along the way.
 
 ## Model 3: push
 
@@ -84,13 +90,21 @@ Here's what that looks like. I'm in week six:
 - **Push-ups at the outdoor bars.** In the first week I went there and did one set. In the second, two. Now it's five: three of push-ups and two for triceps, off a bench.
 - **Food.** This is the hard one. For me, evenings *are* Coke and crisps. So I didn't touch it for five weeks. This week I added one rule: no eating after nine. One evening out of seven is enough. If I manage a second one, great.
 
-If it looks tiny, that's the point. I usually quit everything by week four. For me, week six is a record.
+If these steps look tiny, there's a reason. I'm climbing out of a depression, and it's not my first. When I started, I didn't want to leave the house, let alone start over again. The gym was out of the question. Ten minutes outside was possible.
+
+(I'm not a doctor, and this isn't a treatment. If you're in that place, please talk to one.)
+
+I usually quit everything by week four. For me, week six is a record.
 
 I don't know yet what week thirty looks like. I'll write it here.
 
 ## What responsibility means to me now
 
-I used to wait for a book to answer for my life. Now I have one question for myself:
+I used to wait for a book to answer for my life. In December I started telling myself something else: I'm responsible for the goals I set. Money, personal life, all of it.
+
+I can't fully explain why, but that one sentence clears my head. Will it work out? What if this, what if that? Those questions go quiet. I set these goals, so they're mine to answer for.
+
+It's only been two weeks. But it leaves me with one question for the day:
 
 > **What will I do today for the life I dream of?**
 
