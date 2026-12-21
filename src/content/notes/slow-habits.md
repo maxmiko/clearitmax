@@ -49,7 +49,7 @@ I set 8:30. My freelance work allows it. One week. Then 8:20. I watched how I fe
 
 Yes, it looks slow. Boring, even. But this is evolution, and evolution is what works in the end. Revolution, smashing the old system with illusions about building a new one, is the illusion itself. Steady movement works. At least for me.
 
-I think the biggest trick ever played on us is the promise, in all those little books, that you can change your life in a month. They put it in our heads that you just need to find the right method. The right tool. I fell for it for years, searching for [*the* book, *the* course](/about).
+I think the biggest trick ever played on us is the promise, in all those little books, that you can change your life in a month. They put it in our heads that you just need to find the right method. The right tool. I fell for it for years, searching for [*the* book, *the* course](/start-here).
 
 Someone will laugh: what a softie. Fine. It works.
 

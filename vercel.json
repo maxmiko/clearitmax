@@ -6,6 +6,7 @@
       "has": [{ "type": "host", "value": "www.clearitmax.com" }],
       "destination": "https://clearitmax.com/$1",
       "permanent": true
-    }
+    },
+    { "source": "/about", "destination": "/start-here", "permanent": true }
   ]
 }
