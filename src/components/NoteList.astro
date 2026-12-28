@@ -1,22 +1,17 @@
 ---
-import { formatDate } from '../lib';
-interface Props { notes: Awaited<ReturnType<typeof import('../lib').getNotes>> }
-const { notes } = Astro.props;
+import { formatDate, readingMinutes, type getNotes } from '../lib';
+interface Props { notes: Awaited<ReturnType<typeof getNotes>>; heading?: 'h2' | 'h3' }
+const { notes, heading: H = 'h2' } = Astro.props;
 ---
-{notes.length === 0 ? (
-  <p class="lead">The first note is on its way.</p>
-) : (
-  <ul class="note-list">
-    {notes.map((n) => (
-      <li>
-        <a href={`/notes/${n.id}`}>
-          <span class="note-title">{n.data.title}</span>
-          <span>{n.data.description}</span>
-          <span class="note-date">
-            {formatDate(n.data.date)}{n.data.draft && <span class="draft"> · Draft</span>}
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
-)}
+<ul class="note-list">
+  {notes.map((n) => (
+    <li>
+      <H><a href={`/notes/${n.id}`}>{n.data.title}</a></H>
+      <p>{n.data.description}</p>
+      <p class="small">
+        {n.data.topic}, {readingMinutes(n.body ?? '')} min, {n.data.updated ? `updated ${formatDate(n.data.updated)}` : formatDate(n.data.date)}
+        {n.data.draft && <strong> (draft)</strong>}
+      </p>
+    </li>
+  ))}
+</ul>

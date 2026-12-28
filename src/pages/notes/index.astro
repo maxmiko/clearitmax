@@ -1,15 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NoteList from '../../components/NoteList.astro';
-import { getNotes } from '../../lib';
+import Subscribe from '../../components/Subscribe.astro';
+import { getNotes, SITE } from '../../lib';
 const notes = await getNotes();
+const description = 'Every note starts with something I actually did: a short answer first, then how it went, with the numbers.';
 ---
-<Base title="Notes" description="All field notes, newest first.">
-  <section class="intro">
+<Base title={`Notes on habits and clarity | ${SITE.title}`} description={description}>
+  <div slot="night" class="page-head wrap">
     <h1>Notes</h1>
-    <p class="lead">One real event per note: what happened, what I understood, what changed.</p>
-  </section>
-  <section>
+    <p class="lead">{description}</p>
+  </div>
+  <div class="wrap narrow">
     <NoteList notes={notes} />
-  </section>
+    <Subscribe />
+  </div>
 </Base>

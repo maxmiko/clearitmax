@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { SITE } from '../lib';
+import { makePlan, show, heights } from '../plan';
+const description = 'Enter the time you get up now and the time you want. You get a week-by-week plan with bedtimes, ready to print or add to your calendar. Free, no sign-up.';
+const initial = makePlan('8:30', '7:00', 10, 8);
+const schema = {
+  '@type': 'WebApplication', name: 'Wake up earlier planner', url: `${SITE.url}/wake-up-earlier`, description,
+  applicationCategory: 'HealthApplication', operatingSystem: 'Any', inLanguage: 'en',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'Max', url: `${SITE.url}/start-here` },
+};
+---
+<Base title="Wake Up Earlier Planner: 10 Minutes a Week | Clear it, Max" description={description} og="wake-up-earlier" schema={schema}>
+  <div slot="night" class="page-head wrap">
+    <h1>Wake up earlier, ten minutes a week</h1>
+    <p class="lead">Forcing 5:30 lasted me three weeks and cost me about a month. This is the plan I use now. Put in your own times.</p>
+  </div>
+
+  <div class="wrap planner">
+    <form id="f">
+      <div><label for="now">I really get up at</label><input id="now" name="now" type="time" value="08:30" required /></div>
+      <div><label for="goal">I'd like to get up at</label><input id="goal" name="goal" type="time" value="07:00" required /></div>
+      <div>
+        <label for="step">Each week, move by</label>
+        <select id="step" name="step"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select>
+      </div>
+      <div>
+        <label for="sleep">Sleep I need</label>
+        <select id="sleep" name="sleep"><option value="7">7 hours</option><option value="7.5">7.5 hours</option><option value="8" selected>8 hours</option><option value="8.5">8.5 hours</option><option value="9">9 hours</option></select>
+      </div>
+      <div><label for="start">Start on</label><input id="start" name="start" type="date" /></div>
+      <noscript><p>The planner needs JavaScript. Below is an example for 8:30 to 7:00.</p></noscript>
+    </form>
+
+    <section class="result" aria-labelledby="res-h">
+      <h2 id="res-h">Your plan</h2>
+      <p id="sum" class="lead" role="status">{initial.weeks.length} weeks from 8:30 am to 7:00 am. Week one changes nothing: just get up at 8:30 am every day.</p>
+      <div class="mini" id="mini" aria-hidden="true">{heights(initial.weeks).map((h) => <i style={`--h:${h}%`} />)}</div>
+      <table id="plan">
+        <thead><tr><th scope="col">Week</th><th scope="col">Up at</th><th scope="col">Asleep by</th></tr></thead>
+        <tbody>
+          {initial.weeks.map((w, i) => <tr><th scope="row">{i + 1}</th><td><b>{show(w.wake)}</b></td><td>{show(w.bed)}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="actions" id="act" hidden>
+        <button type="button" id="ics">Add to calendar</button>
+        <button type="button" id="print" class="plain">Print</button>
+      </p>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-h">
+      <h2 id="rules-h">How I run it</h2>
+      <dl>
+        <dt>Start from the truth</dt>
+        <dd>Use the time you actually get up, even if it's ten. Mine was 8:30.</dd>
+        <dt>Stay a week on every step</dt>
+        <dd>Then ask yourself one thing: is the dread coming back? If it is, repeat the week.</dd>
+        <dt>Move the evening too</dt>
+        <dd>In July I only cut my sleep. That was the mistake.</dd>
+        <dt>Allow two misses a week</dt>
+        <dd>A miss tells you something: a long film, a hard day. It doesn't reset the plan.</dd>
+        <dt>Keep it on the list when you arrive</dt>
+        <dd>Whenever I ticked a habit off as done, I lost it.</dd>
+      </dl>
+      <p>The whole story, with the part that went wrong, is in <a href="/notes/slow-habits">Slow habits</a>.</p>
+      <p class="small">Sleep experts usually move faster: <a href="https://www.sleepfoundation.org/sleep-hygiene/how-to-wake-up-early">15 to 30 minutes per step</a> according to the Sleep Foundation. If you work nights or have a sleep disorder, ask a doctor before you change your schedule.</p>
+    </section>
+    <Subscribe />
+  </div>
+</Base>
+
+<script>
+  import { makePlan, show, heights } from '../plan';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('f');
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plus = (s: string, days: number) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d + days); };
+
+  // Ближайший понедельник, если дата не пришла в ссылке
+  const today = new Date();
+  field('start').value = iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + ((8 - today.getDay()) % 7 || 7)));
+  for (const [k, v] of new URLSearchParams(location.search)) {
+    const el = field(k);
+    if (!el) continue;
+    const before = el.value;
+    el.value = v;
+    if (!el.value) el.value = before; // мусор в ссылке не ломает форму
+  }
+
+  const calc = () => makePlan(field('now').value, field('goal').value, +field('step').value, +field('sleep').value);
+  function render() {
+    const { weeks, error } = calc();
+    const start = field('start').value;
+    $('plan').hidden = $('act').hidden = $('mini').hidden = !!error;
+    if (error) { $('sum').textContent = error; return; }
+    const first = show(weeks[0].wake), last = show(weeks[weeks.length - 1].wake);
+    const when = start ? `, there in the week of ${plus(start, (weeks.length - 1) * 7).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : '';
+    $('sum').textContent = `${weeks.length} weeks from ${first} to ${last}${when}. Week one changes nothing: just get up at ${first} every day.`;
+    $('mini').replaceChildren(...heights(weeks).map((h) => {
+      const bar = document.createElement('i');
+      bar.style.setProperty('--h', `${h}%`);
+      return bar;
+    }));
+    $('plan').querySelector('tbody')!.replaceChildren(...weeks.map((w, i) => {
+      const tr = document.createElement('tr');
+      const th = document.createElement('th'); th.scope = 'row';
+      th.textContent = start ? `${i + 1}, from ${plus(start, i * 7).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : `${i + 1}`;
+      const up = document.createElement('td'); const b = document.createElement('b'); b.textContent = show(w.wake); up.append(b);
+      const bed = document.createElement('td'); bed.textContent = show(w.bed);
+      tr.append(th, up, bed);
+      return tr;
+    }));
+  }
+  form.addEventListener('input', () => {
+    render();
+    history.replaceState(null, '', '?' + new URLSearchParams([...new FormData(form)] as [string, string][]));
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  $('print').addEventListener('click', () => print());
+  $('ics').addEventListener('click', () => {
+    const { weeks } = calc();
+    const start = field('start').value || iso(new Date());
+    const day = (d: Date) => iso(d).replaceAll('-', '');
+    const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//clearitmax.com//Wake up earlier//EN', ...weeks.flatMap((w, i) => [
+      'BEGIN:VEVENT', `UID:${stamp}-${i}@clearitmax.com`, `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${day(plus(start, i * 7))}`, `DTEND;VALUE=DATE:${day(plus(start, i * 7 + 1))}`,
+      `SUMMARY:Week ${i + 1}: up at ${show(w.wake)}\\, asleep by ${show(w.bed)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT',
+    ]), 'END:VCALENDAR', ''];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+    a.download = 'wake-up-earlier.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  render();
+</script>
+
+<style>
+  .planner { display: grid; gap: clamp(2rem, 5vw, 4rem) 5rem; padding-block: clamp(1.75rem, 4vw, 3.5rem) 5rem; }
+  form { display: grid; gap: 1.1rem; align-content: start; }
+  form label { margin-bottom: 0.3rem; }
+  .result table { margin-block: 1.25rem; }
+  .result .lead { margin-top: 0.6rem; }
+  dl { margin: 1.25rem 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0.15rem 0 1.1rem; }
+  .rules { max-width: var(--read); }
+  .rules .small { margin-top: 1rem; }
+  @media (max-width: 52rem) { form { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 24rem) { form { grid-template-columns: 1fr; } }
+  @media (min-width: 52rem) {
+    .planner { grid-template-columns: 17rem minmax(0, 41rem); }
+    form { position: sticky; top: 2rem; align-self: start; }
+    .result, .rules, .planner > :global(.subscribe) { grid-column: 2; }
+  }
+  @media print {
+    form, .rules, .actions, :global(.site-header), :global(.site-footer), :global(.night .lead) { display: none !important; }
+    .planner { display: block; }
+  }
+</style>

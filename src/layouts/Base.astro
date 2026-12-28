@@ -1,56 +1,88 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { SITE } from '../lib';
 
 interface Props {
+  /** Точный <title>. Без него берётся название журнала. */
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  /** Имя картинки в /og/<name>.png */
+  og?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+  published?: Date;
+  modified?: Date;
 }
-const { title, description = SITE.description, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — field notes on clarity, money and growth`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const {
+  title = `${SITE.title}: self-improvement with real numbers`,
+  description = SITE.description, type = 'website', og = 'home', noindex = false, schema, published, modified,
+} = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, SITE.url).href;
+const image = `${SITE.url}/og/${og}.png`;
+const nav = [
+  { href: '/start-here', label: 'Start here' },
+  { href: '/notes', label: 'Notes' },
+  { href: '/wake-up-earlier', label: 'Planner' },
+];
 const current = (href: string) =>
-  (href === '/' ? path === '/' : path === href || path.startsWith(href + '/')) ? 'page' : undefined;
+  path === href ? 'page' : path.startsWith(href + '/') ? 'true' : undefined;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <Font cssVariable="--font" preload={[{ subset: 'latin', style: 'normal' }]} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.title} />
-    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#f8f8f9" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14203a" />
+    {schema && <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema }).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <div class="wrap">
-      <header class="site-header">
-        <a href="/" class="logo">Clear it, Max</a>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="night">
+      <header class="site-header wrap">
+        <a href="/" class="logo" aria-current={path === '/' ? 'page' : undefined}>Clear it, Max</a>
         <nav aria-label="Main">
-          <a href="/" aria-current={current('/')}>Home</a>
-          <a href="/notes" aria-current={current('/notes')}>Notes</a>
-          <a href="/start-here" aria-current={current('/start-here')}>Start here</a>
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
         </nav>
       </header>
-      <main id="main">
-        <slot />
-      </main>
-      <footer class="site-footer">
-        Clear it, Max · clearitmax.com · <a href="/rss.xml">RSS</a>
-      </footer>
+      <slot name="night" />
     </div>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>I write about my own practice. I'm not a doctor or a therapist, and none of this is treatment.</p>
+        <nav aria-label="Footer">
+          <a href="/start-here">Start here</a>
+          <a href="/notes">Notes</a>
+          <a href="/wake-up-earlier">Planner</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

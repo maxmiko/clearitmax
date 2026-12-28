@@ -13,7 +13,7 @@ const sha = process.env.VERCEL_GIT_COMMIT_SHA || 'main';
 {isPreview && (
   <>
     <style is:global>
-      .pd-changed { background: #fff3b0; box-shadow: -10px 0 0 #fff3b0, 10px 0 0 #fff3b0; border-radius: 4px; }
+      .pd-changed { background: #fff3b0; color: #14203a; box-shadow: -10px 0 0 #fff3b0, 10px 0 0 #fff3b0; border-radius: 4px; }
       .pd-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
         display: flex; gap: 10px; align-items: center; padding: 8px 10px 8px 16px; border-radius: 999px;
         background: #2c2c2f; color: #f8f8f9; font: 600 14px/1 var(--font); box-shadow: 0 4px 18px rgba(0,0,0,.18); }

@@ -1,16 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import NoteList from '../components/NoteList.astro';
-import { getNotes } from '../lib';
-const notes = await getNotes();
+import NightChart from '../components/NightChart.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getNotes, SITE } from '../lib';
+import { habits, asOf } from '../data/log';
+import { questions } from '../data/questions';
+
+const ids = new Set((await getNotes()).map((n) => n.id));
+for (const q of questions.flatMap((a) => a.items)) {
+  if (q.note && !ids.has(q.note)) throw new Error(`questions.ts: note "${q.note}" is missing or still a draft`);
+}
+const status = { written: 'Written', practice: 'In practice', open: 'Not yet' };
+const schema = {
+  '@type': 'WebSite', name: SITE.title, url: SITE.url, description: SITE.description, inLanguage: 'en',
+  author: { '@type': 'Person', name: 'Max', url: `${SITE.url}/start-here` },
+};
 ---
-<Base>
-  <section class="intro">
-    <h1>Field notes from one real attempt to take life seriously.</h1>
-    <p class="lead">Money, growth and clear thinking. No courses, no quick fixes.</p>
-  </section>
-  <section>
-    <div class="section-label">Notes</div>
-    <NoteList notes={notes} />
-  </section>
+<Base schema={schema}>
+  <div slot="night" class="hero wrap">
+    <h1>At 43 I stopped pushing and started with ten minutes.</h1>
+    <p class="lead">I've read self-improvement books for 25 years. This is the log of what happened when I finally did the work: what I tried, the numbers, and the parts that failed.</p>
+  </div>
+  <NightChart />
+
+  <div class="wrap home">
+    <p class="actions">
+      <a class="button" href="/start-here">Read how I got here</a>
+      <a href="/wake-up-earlier">Plan your own ten minutes</a>
+    </p>
+
+    <section aria-labelledby="log-h">
+      <h2 id="log-h">Week six, in numbers</h2>
+      <table class="log">
+        <thead><tr><th scope="col">Habit</th><th scope="col">Started at</th><th scope="col">Now</th></tr></thead>
+        <tbody>
+          {habits.map((h) => <tr><th scope="row">{h.name}</th><td>{h.from}</td><td>{h.now}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="small">As of {asOf}. I usually quit everything by week four.</p>
+    </section>
+
+    <section aria-labelledby="q-h">
+      <h2 id="q-h">Questions I'm working through</h2>
+      <p class="lead">A note appears here once I've lived the answer.</p>
+      {questions.map((a) => (
+        <div class="area">
+          <div>
+            <h3>{a.area}</h3>
+            <p>{a.about}</p>
+          </div>
+          <ul>
+            {a.items.map((q) => {
+              const href = q.note ? `/notes/${q.note}` : q.href;
+              return (
+                <li class={q.status}>
+                  <span class="q">{href ? <a href={href}>{q.q}</a> : q.q}</span>
+                  <span class="small"><b>{status[q.status]}.</b> {q.detail}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </section>
+    <Subscribe />
+  </div>
 </Base>

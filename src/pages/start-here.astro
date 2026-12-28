@@ -1,15 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Content } from '../content/start-here.md';
+import Subscribe from '../components/Subscribe.astro';
+import Toc from '../components/Toc.astro';
+import { SITE } from '../lib';
+import { Content, getHeadings } from '../content/start-here.md';
+const description = 'At some point I decided something was wrong with me. Three wrong turns, 25 years, and the slow way that finally works for me.';
+const schema = {
+  '@type': 'ProfilePage', url: `${SITE.url}/start-here`, inLanguage: 'en',
+  mainEntity: { '@type': 'Person', name: 'Max', url: `${SITE.url}/start-here`, description },
+};
 ---
-<Base title="Start here" description="At some point I decided something was wrong with me. Three wrong turns, 25 years, and the slow way that finally works for me.">
-  <article class="article">
-    <header class="article-head">
-      <h1>Start here</h1>
-      <div class="meta">Version 1 · December 2026 · This page changes when my understanding does.</div>
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-  </article>
+<Base title={`Start here: 25 years of self-improvement, three wrong turns | ${SITE.title}`} description={description} og="start-here" schema={schema}>
+  <div slot="night" class="page-head wrap">
+    <h1>Start here</h1>
+    <p class="meta">Version 1, December 2026. This page changes when my understanding does.</p>
+  </div>
+  <div class="wrap article">
+    <Toc headings={getHeadings()} />
+    <article>
+      <div class="prose"><Content /></div>
+      <Subscribe />
+    </article>
+  </div>
 </Base>
