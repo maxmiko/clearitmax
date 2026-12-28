@@ -1,9 +1,13 @@
 ---
-title: Slow habits
-description: Waking up at 5:30 made me hate mornings. So I started at 8:30 and moved ten minutes a week.
+title: "Slow habits: how I'm learning to wake up earlier"
+seoTitle: "How to Wake Up Earlier When You Hate Mornings: 10 Minutes a Week"
+description: Forcing 5:30 lasted three weeks and ended in a rollback. Then I started at 8:30 and moved about ten minutes a week. Here is what happened, with the numbers.
+answer: Start from the time you really get up now. Move it ten minutes earlier, stay there for a week, then move again, and shift your bedtime with it. If the dread comes back, repeat the week. That took me from 8:30 to 7:55 in six weeks. Forcing 5:30 lasted three weeks and cost me about a month.
 date: 2026-12-05
-question: Is this habit really mine — or just popular?
+updated: 2026-12-28
+question: Is this habit really mine, or just popular?
 topic: Habits
+planner: true
 draft: false
 ---
 
@@ -89,6 +93,12 @@ But do the maths. Ten minutes a week, and in six weeks you're getting up an hour
 
 It's an old method. Grandpa's, grandma's, whatever. But it works. It's like the gym: you get used to one weight, and at some point you feel you can add more. So you go up.
 
+## What the sleep experts say
+
+Ten minutes a week is my own number. Experts usually go faster. The Sleep Foundation talks about [15 to 30 minutes per step](https://www.sleepfoundation.org/sleep-hygiene/how-to-wake-up-early). A sleep psychologist at Cleveland Clinic suggests [15 or 20 minutes, a few days at a time](https://health.clevelandclinic.org/how-to-become-a-morning-person). Both also mention bright light in the morning.
+
+So the direction is the same. I just need more time for the dread to go away.
+
 ## Honestly
 
 The slow way is less exciting. Forcing yourself up at 5:30 gives you a rush. You feel in control.
@@ -106,5 +116,11 @@ Your system has to fit your life. Your work, your family, your health. Where you
 That was my mistake when I was younger. I'd dive headfirst into an idea without asking where I was, or what state my mind was in. And when it didn't work, my answer was always the same: *this method works for millions of people. Something must be wrong with me.*
 
 Nothing was wrong with me. I was just ten minutes at a time away from it.
+
+## Update: week six
+
+It's 7:55 now. Bedtime went from midnight to 11 in small steps, and the walk grew from ten minutes to twenty.
+
+I usually quit everything by week four, so this is a record. I don't know yet what week thirty looks like. The other numbers are in [Start here](/start-here#model-4-my-own-pace).
 
 *Clear it, Max.*
