@@ -1,7 +1,10 @@
 ---
-title: Clear your emotions
-description: Anxiety woke me up and froze me. One honest question showed it wasn't fear this time — it was last night.
+title: "Clear your emotions: the morning I woke up with anxiety"
+seoTitle: "Waking Up With Anxiety? The Question I Ask Myself First"
+description: I woke up with anxiety and couldn't move. One honest question on paper showed me what it was this time, a drink and a bad night.
+answer: Write down what you feel in your body, then what happened yesterday. How did you sleep, did you drink, have you already had coffee? Sometimes the answer is that plain, and the feeling passes. If it keeps coming back or scares you, talk to a doctor.
 date: 2026-11-29
+updated: 2026-12-28
 question: What exactly is happening to you right now?
 topic: Clarity
 draft: false
@@ -44,6 +47,12 @@ And while I was writing, the answer showed up on its own:
 > You drank yesterday. You slept badly. You're sleepy. And you've already had a coffee.
 
 This time it wasn't fear. It wasn't something deep I had to dig out. It was plain physiology: not enough sleep, a nervous system running under tension. Everything else was just the consequence.
+
+## Why a drink can feel like fear
+
+There's a name for this now: hangxiety. Amy Reichelt, a brain researcher at Western University, [explains it like this](https://theconversation.com/new-years-anxiety-hangover-heres-whats-happening-in-your-brain-128749). Alcohol pushes up GABA, the chemical that calms the brain. The brain pushes back. By morning you're low on GABA, high on glutamate, and that feels like anxiety and stress. Alcohol also cuts into REM sleep.
+
+I had all of it that morning: the drink, the bad night, and then a coffee on top.
 
 ## What I did next
 

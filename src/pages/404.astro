@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Not found">
-  <section class="intro">
-    <h1>Nothing here.</h1>
-    <p class="lead">This page doesn't exist. <a href="/">Back to the notes</a>.</p>
-  </section>
+<Base title="Page not found | Clear it, Max" noindex>
+  <div slot="night" class="page-head wrap">
+    <h1>There's no page here.</h1>
+    <p class="lead">It may have moved. The <a href="/notes">notes</a> are all in one place, or you can <a href="/start-here">start here</a>.</p>
+  </div>
 </Base>

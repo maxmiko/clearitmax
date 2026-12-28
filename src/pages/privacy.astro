@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { NEWSLETTER, CONTACT } from '../lib';
+---
+<Base title="Privacy | Clear it, Max" description="What this site knows about you: almost nothing.">
+  <div slot="night" class="page-head wrap">
+    <h1>Privacy</h1>
+    <p class="lead">What this site knows about you: almost nothing.</p>
+  </div>
+  <div class="wrap article"><article><div class="prose">
+    <h2>What I don't use</h2>
+    <p>No cookies, no analytics, no ads, no tracking pixels. Fonts and images come from this site, not from someone else's server.</p>
+    <h2>The planner</h2>
+    <p>The wake-up planner runs in your browser. The times you enter end up in the page address, so you can bookmark your plan. If you open or share such a link, those times are part of the request to the server.</p>
+    <h2>Hosting</h2>
+    <p>The site is hosted by Vercel. Like any host, it processes technical data such as your IP address to deliver pages and keep the service secure. See <a href="https://vercel.com/legal/privacy-policy">Vercel's privacy policy</a>.</p>
+    {NEWSLETTER && (
+      <Fragment>
+        <h2>Email</h2>
+        <p>If you subscribe, I store your email address and use it for one thing: telling you about new notes. The legal basis is your consent, which you give by confirming the first email. The address is kept by Brevo, the service that sends the emails, until you unsubscribe. Every email has an unsubscribe link.</p>
+        <p>You can ask me to show, correct or delete your data, and you can complain to your data protection authority.</p>
+      </Fragment>
+    )}
+    {CONTACT && <Fragment><h2>Contact</h2><p>Max, <a href={`mailto:${CONTACT}`}>{CONTACT}</a></p></Fragment>}
+  </div></article></div>
+</Base>

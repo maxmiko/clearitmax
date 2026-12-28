@@ -2,28 +2,53 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PreviewDiff from '../../components/PreviewDiff.astro';
-import { getNotes, formatDate, readingMinutes } from '../../lib';
+import Subscribe from '../../components/Subscribe.astro';
+import Toc from '../../components/Toc.astro';
+import { getNotes, formatDate, readingMinutes, SITE } from '../../lib';
 
 export async function getStaticPaths() {
   const notes = await getNotes();
-  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+  return notes.map((note, i) => ({ params: { id: note.id }, props: { note, next: notes[(i + 1) % notes.length] } }));
 }
-const { note } = Astro.props;
-const { Content } = await render(note);
+const { note, next } = Astro.props;
+const { Content, headings } = await render(note);
+const d = note.data;
+const url = `${SITE.url}/notes/${note.id}`;
+const schema = {
+  '@type': 'BlogPosting', headline: d.title, description: d.description, url, mainEntityOfPage: url, inLanguage: 'en',
+  image: `${SITE.url}/og/${note.id}.png`,
+  datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: 'Max', url: `${SITE.url}/start-here` },
+  publisher: { '@type': 'Person', name: 'Max', url: SITE.url },
+};
 ---
-<Base title={note.data.title} description={note.data.description} type="article">
-  <article class="article">
-    <header class="article-head">
-      <a href="/notes" class="back">← All notes</a>
-      <h1>{note.data.title}</h1>
-      <div class="meta">
-        {formatDate(note.data.date)} · {readingMinutes(note.body ?? '')} min read
-        {note.data.draft && <span class="draft"> · Draft</span>}
-      </div>
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-  </article>
+<Base title={d.seoTitle ?? `${d.title} | ${SITE.title}`} description={d.description} type="article" og={note.id}
+  schema={schema} published={d.date} modified={d.updated}>
+  <div slot="night" class="page-head wrap">
+    <h1>{d.title}</h1>
+    <p class="meta">
+      By <a href="/start-here">Max</a>, {formatDate(d.date)}{d.updated && `, updated ${formatDate(d.updated)}`}. {readingMinutes(note.body ?? '')} min read.
+      {d.draft && <strong> Draft.</strong>}
+    </p>
+  </div>
+  <div class="wrap article">
+    <Toc headings={headings} />
+    <article>
+      {d.answer && (
+        <section class="answer" aria-label="Short answer">
+          <h2>Short answer</h2>
+          <p>{d.answer}</p>
+        </section>
+      )}
+      <div class="prose"><Content /></div>
+      <aside class="after">
+        {d.planner && (
+          <p><a class="button" href="/wake-up-earlier">Make your own ten-minute plan</a></p>
+        )}
+        {next.id !== note.id && <p>Next: <a href={`/notes/${next.id}`}>{next.data.title}</a></p>}
+      </aside>
+      <Subscribe />
+    </article>
+  </div>
   <PreviewDiff id={note.id} />
 </Base>

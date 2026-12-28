@@ -1,0 +1,18 @@
+---
+import { NEWSLETTER } from '../lib';
+---
+{NEWSLETTER && (
+  <section class="subscribe" aria-labelledby="sub-h">
+    <h2 id="sub-h">Want to know if week thirty holds?</h2>
+    <p>I'll email you when a new note is out, and only then.</p>
+    <form action="/api/subscribe" method="post">
+      <label for="sub-email">Your email</label>
+      <div class="row">
+        <input id="sub-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+        <button type="submit">Send me new notes</button>
+      </div>
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+      <p class="small">You'll get one email to confirm. Unsubscribe in one click. <a href="/privacy">Privacy</a></p>
+    </form>
+  </section>
+)}

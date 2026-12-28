@@ -1,0 +1,49 @@
+---
+// Подпись журнала: ночь свисает сверху, жёлтая отметка показывает время подъёма.
+// Чем короче столбец, тем раньше встал. Данные: src/data/log.ts
+import { july, slow, asOf, toMinutes, type Week } from '../data/log';
+const TOP = 5 * 60;        // верх графика, 5:00
+const BOTTOM = 11.5 * 60;  // низ, 11:30
+const pct = (t: string) => ((toMinutes(t) - TOP) / (BOTTOM - TOP)) * 100;
+const hours = ['7:00', '9:00', '11:00'];
+const say = (w: Week) => (w.until ? `${w.wake} to ${w.until}` : w.wake);
+const groups = [
+  { id: 'july', name: 'July, by force', weeks: july, labels: { 1: '5:30', 5: '10, some days 11' } as Record<number, string> },
+  { id: 'slow', name: 'Since November, ten minutes a week', weeks: slow, labels: { 0: slow[0].wake, [slow.length - 1]: slow[slow.length - 1].wake } as Record<number, string> },
+];
+let n = 0;
+---
+<figure class="chart wrap" aria-labelledby="chart-cap">
+  <div class="plot" aria-hidden="true">
+    {hours.map((h) => <div class="hour" style={`top:${pct(h)}%`}><span>{h}</span></div>)}
+    {groups.map((g) => (
+      <div class={`group ${g.id}`} style={`--n:${g.weeks.length}`}>
+        {g.weeks.map((w, i) => (
+          <div class="week" style={`--h:${pct(w.wake)}%;--i:${n++}`} title={`${g.name}, week ${i + 1}: up at ${say(w)}`}>
+            <div class="sleep" />
+            {w.until && <div class="until" style={`top:${pct(w.wake)}%;height:${pct(w.until) - pct(w.wake)}%`} />}
+            {g.labels[i] && <span class="val" style={`top:${pct(w.until ?? w.wake)}%`}>{g.labels[i]}</span>}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="names" aria-hidden="true">
+    {groups.map((g) => <span class={g.id}>{g.name}</span>)}
+  </div>
+  <figcaption id="chart-cap">
+    <p><strong>What time I got up, week by week.</strong> The dark part is the night. In July I forced 5:30 for three weeks and then lost about a month. Now I move a few minutes at a time, and for once I haven't slid back.</p>
+    <details>
+      <summary>See the numbers</summary>
+      <table>
+        <thead><tr><th scope="col">Week</th><th scope="col">July, by force</th><th scope="col">Since 16 November</th></tr></thead>
+        <tbody>
+          {july.map((w, i) => (
+            <tr><th scope="row">{i + 1}</th><td>{say(w)}</td><td>{slow[i] ? say(slow[i]) : 'not there yet'}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="small">As of {asOf}. The July rollback weeks are approximate: I wasn't tracking them.</p>
+    </details>
+  </figcaption>
+</figure>

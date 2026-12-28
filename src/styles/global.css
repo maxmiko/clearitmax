@@ -1,89 +1,162 @@
-/* Clear it, Max — вариант B · Light из Claude Design (29.11.2026).
-   Спокойно и чисто: системный шрифт, светло-серый фон, графит, без цветовых акцентов. */
+/* Clear it, Max. Идея: ночь сверху, утро внизу. Тёмный блок «ночь» есть на каждой странице,
+   жёлтая отметка (--sun) означает только одно: время, когда я встал / шаг сделан. */
 :root {
-  color-scheme: light;
-  --bg: #f8f8f9;
-  --ink: #2c2c2f;
-  --muted: #76767c;
-  --rule: #dedee2;
-  --q-bg: #efeff1;
-  --a-bg: #e6e6ea;
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color-scheme: light dark;
+  --day: light-dark(#f3f5f8, #1b2333);
+  --ink: light-dark(#14203a, #e7ebf3);
+  --soft: light-dark(#53607a, #a9b4c8);
+  --rule: light-dark(#d3d9e4, #35415a);
+  --night: light-dark(#14203a, #0a0f1a);
+  --night-soft: #b9c4da;
+  --sun: #ffc928;
+  --raise: light-dark(#ffffff, #232d41);
 
-  /* растёт вместе с экраном */
-  --body: 17px; --lead: 18px; --h1: 29px; --h2: 21px; --item: 21px;
-  --col: 680px; --gap: 40px; --pgap: 18px; --h2m: 20px;
-  --pad-x: 20px; --head-pad: 16px 20px; --main-pad: 32px 20px 8px;
-}
-@media (min-width: 720px) {
-  :root { --body: 18px; --lead: 19px; --h1: 34px; --h2: 22px; --item: 22px; --col: 700px; --gap: 48px; --pgap: 20px;
-          --pad-x: 40px; --head-pad: 22px 40px; --main-pad: 48px 40px 8px; }
-}
-@media (min-width: 1100px) {
-  :root { --body: 19px; --h1: 40px; --pad-x: 0px; --head-pad: 26px 0; --main-pad: 64px 0 8px; }
-}
-@media (min-width: 1600px) {
-  :root { --body: 21px; --lead: 21px; --h1: 46px; --h2: 25px; --item: 24px; --col: 780px; --gap: 60px; --pgap: 24px; }
+  --t-body: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --t-lead: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --t-h1: clamp(2.125rem, 1.3rem + 3.6vw, 4.25rem);
+  --t-title: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --t-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --read: 41rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: var(--body);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  margin: 0; background: var(--day); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-body); line-height: 1.6; font-weight: 400;
 }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 0.15em; }
-a:hover { text-decoration-color: var(--ink); }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; line-height: 1.12; font-weight: 700; letter-spacing: -0.018em; text-wrap: balance; }
+h2 { font-size: var(--t-h2); }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; box-shadow: 0 0 0 3px var(--night); border-radius: 2px; }
+main:focus { outline: none; box-shadow: none; }
+.wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: var(--gutter); }
+.small { font-size: 0.9375rem; color: var(--soft); }
+.lead { font-size: var(--t-lead); line-height: 1.45; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 10; background: var(--sun); color: #14203a; padding: 0.75rem 1rem; }
+.skip:focus { left: 0; }
 
-.wrap { display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-.site-header, main, .site-footer { width: 100%; max-width: var(--col); }
+/* ── Ночь: шапка и заголовок ───────────────────────────── */
+.night { background: var(--night); color: #fff; }
+.night .lead, .night .meta { color: var(--night-soft); }
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 1.5rem; padding-block: 1.25rem; }
+.site-header a { text-decoration: none; display: inline-block; padding-block: 0.4rem; }
+.logo { font-weight: 700; }
+.site-header nav { display: flex; gap: clamp(1rem, 4vw, 2rem); }
+.site-header nav a { color: var(--night-soft); border-bottom: 3px solid transparent; }
+.site-header nav a:hover { color: #fff; }
+.site-header nav a[aria-current] { color: #fff; border-bottom-color: var(--sun); }
+.hero { padding-block: clamp(2rem, 6vw, 5rem) clamp(1.75rem, 4vw, 3rem); }
+.hero h1 { font-size: var(--t-h1); line-height: 1.03; letter-spacing: -0.03em; max-width: 23ch; }
+.hero .lead { max-width: 38rem; margin-top: 1.25rem; }
+.page-head { padding-block: clamp(2rem, 5vw, 4rem) clamp(2rem, 4vw, 3.25rem); }
+.page-head h1 { font-size: var(--t-title); letter-spacing: -0.025em; max-width: 22ch; }
+.page-head .lead { max-width: 40rem; margin-top: 1rem; }
+.meta { margin-top: 1.25rem; font-size: 1rem; }
 
-.site-header {
-  padding: var(--head-pad);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  border-bottom: 1px solid var(--rule);
+/* ── График: ночь свисает на страницу ──────────────────── */
+.chart { margin: 0 auto; }
+.plot { position: relative; height: clamp(17rem, 34vw, 25rem); display: grid; grid-template-columns: 7fr 6fr; gap: clamp(1.25rem, 5vw, 4.5rem); padding-left: 2.75rem; }
+.hour { position: absolute; left: 0; right: 0; border-top: 1px solid var(--rule); }
+.hour span { position: absolute; left: 0; top: 0.15rem; font-size: 0.875rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.group { position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; }
+.week { position: relative; }
+.sleep { height: var(--h); background: var(--night); border-bottom: 5px solid var(--sun); transform-origin: top; }
+.until { position: absolute; left: 0; right: 0; background: var(--night); opacity: 0.35; }
+.val { position: absolute; left: 0; margin-top: 0.65rem; font-weight: 700; font-size: clamp(1rem, 0.85rem + 0.8vw, 1.375rem); line-height: 1.15; white-space: nowrap; background: var(--day); padding-right: 0.4rem; }
+.week:last-child .val { left: auto; right: 0; padding-right: 0; padding-left: 0.4rem; }
+.july .val { left: 50%; right: auto; translate: -50% 0; padding-inline: 0.4rem; }
+.names { display: grid; grid-template-columns: 7fr 6fr; gap: clamp(1.25rem, 5vw, 4.5rem); padding-left: 2.75rem; margin-top: 0.75rem; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+figcaption { max-width: 44rem; margin-top: 1.5rem; }
+details { margin-top: 0.75rem; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; padding-block: 0.35rem; width: fit-content; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .plot .sleep { animation: fall 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes fall { from { transform: scaleY(0); } }
 }
-@media (min-width: 1100px) { .site-header { max-width: var(--col); } }
-.logo { font-weight: 600; font-size: 17px; text-decoration: none; }
-.site-header nav { display: flex; gap: 22px; }
-.site-header nav a { text-decoration: none; color: var(--muted); padding: 2px 0; border-bottom: 1px solid transparent; }
-.site-header nav a[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 
-main { padding: var(--main-pad); display: flex; flex-direction: column; gap: var(--gap); }
+/* ── Главная ───────────────────────────────────────────── */
+.home { display: grid; gap: clamp(3.5rem, 8vw, 6.5rem); padding-block: 2.25rem clamp(4rem, 8vw, 7rem); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.button, button { font: inherit; font-weight: 700; display: inline-block; cursor: pointer; text-decoration: none; padding: 0.7rem 1.2rem; border: 0; border-radius: 4px; background: var(--ink); color: var(--day); }
+.button:hover, button:hover { background: var(--sun); color: #14203a; }
+button.plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+button.plain:hover { background: var(--sun); color: #14203a; box-shadow: none; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-weight: 400; }
+thead th { font-size: 0.9375rem; color: var(--soft); }
+.log { margin-block: 1.25rem 0.9rem; max-width: 52rem; }
+.log td:last-child { font-weight: 700; }
+section > .lead { margin-top: 0.6rem; color: var(--soft); }
+.area { display: grid; gap: 0.75rem 3rem; padding-block: 1.75rem; border-bottom: 1px solid var(--rule); }
+.area:first-of-type { margin-top: 0.75rem; }
+.area h3 { font-size: 1.25rem; }
+.area > div p { color: var(--soft); margin-top: 0.35rem; }
+.area ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; align-content: start; }
+.area li { display: grid; gap: 0.15rem; }
+.area .q { font-size: 1.25rem; line-height: 1.3; }
+.area .written .q { font-weight: 700; }
+.area .open .q { color: var(--soft); }
+@media (min-width: 52rem) { .area { grid-template-columns: 16rem 1fr; } }
 
-h1 { margin: 0; font-size: var(--h1); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
-.lead { margin: 0; color: var(--muted); font-size: var(--lead); line-height: 1.55; }
-.intro { display: flex; flex-direction: column; gap: 14px; }
-
-.section-label { font-weight: 600; font-size: 15px; color: var(--muted); padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+/* ── Список заметок ────────────────────────────────────── */
+.narrow { padding-block: clamp(1.5rem, 4vw, 3rem) 5rem; }
+.narrow > * { max-width: 48rem; }
 .note-list { list-style: none; margin: 0; padding: 0; }
-.note-list a { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-.note-title { font-size: var(--item); font-weight: 600; line-height: 1.3; }
-.note-list a:hover .note-title { text-decoration: underline; text-underline-offset: 0.15em; }
-.note-date { color: var(--muted); font-size: 15px; }
-.draft { font-weight: 600; }
+.note-list li { padding-block: 1.75rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.6rem; }
+.note-list h2, .note-list h3 { font-size: var(--t-h2); line-height: 1.18; }
+.note-list h2 a { text-decoration: none; }
+.note-list h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
 
-.article { display: flex; flex-direction: column; gap: var(--pgap); }
-.article-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
-.back { font-size: 15px; color: var(--muted); }
-.meta { color: var(--muted); font-size: 15px; }
-
-.prose { display: flex; flex-direction: column; gap: var(--pgap); }
-.prose > * { margin: 0; }
-.prose h2 { margin-top: var(--h2m); font-size: var(--h2); line-height: 1.3; font-weight: 600; }
-/* Ответ себе — плашка потемнее; вопрос (жирный) — посветлее */
-.prose blockquote { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--a-bg); }
-.prose blockquote:has(strong) { background: var(--q-bg); }
+/* ── Статья ────────────────────────────────────────────── */
+.article { padding-block: clamp(1.75rem, 4vw, 3.5rem) 5rem; }
+.article article { max-width: var(--read); min-width: 0; }
+.toc { display: none; }
+@media (min-width: 68rem) {
+  .article:has(.toc) { display: grid; grid-template-columns: 15rem minmax(0, var(--read)); gap: 5rem; }
+  .toc { display: block; position: sticky; top: 2rem; align-self: start; max-height: calc(100vh - 4rem); overflow: auto; font-size: 0.9375rem; line-height: 1.35; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .toc a { color: var(--soft); text-decoration: none; }
+  .toc a:hover { color: var(--ink); text-decoration: underline; }
+}
+.answer { background: var(--raise); padding: clamp(1.1rem, 3vw, 1.6rem); border-radius: 4px; margin-bottom: 2.25rem; }
+.answer h2 { font-size: 1.0625rem; letter-spacing: 0; margin-bottom: 0.4rem; }
+.prose > * { margin-block: 0 1.15em; }
+.prose h2 { margin-block: 1.9em 0.6em; font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.6875rem); line-height: 1.2; }
+.prose h2:first-child { margin-top: 0; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 0.5em; }
+/* Вопрос себе (жирный) крупно, с жёлтой отметкой; ответ тише, с отступом */
+.prose blockquote { margin-inline: 0; padding-left: clamp(1.25rem, 5vw, 2.5rem); }
 .prose blockquote p { margin: 0; }
-.prose blockquote strong { font-weight: 600; }
-.prose > p:last-child > em:only-child { font-style: normal; font-weight: 600; }
-.signature { font-weight: 600; }
+.prose blockquote:has(strong) { padding-left: 0; margin-block: 1.9em; font-size: clamp(1.375rem, 1.2rem + 0.9vw, 1.75rem); line-height: 1.25; letter-spacing: -0.01em; }
+.prose blockquote:has(strong)::before { content: ''; display: block; width: 2.75rem; height: 5px; background: var(--sun); margin-bottom: 0.75rem; }
+.prose > p:last-child > em:only-child { font-style: normal; font-weight: 700; }
+.after { display: grid; gap: 1.1rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
 
-.site-footer { padding: 24px var(--pad-x) 96px; color: var(--muted); font-size: 15px; }
-.site-footer a { color: inherit; }
+/* Маленький график плана (планировщик) */
+.mini { display: flex; align-items: flex-start; gap: 2px; height: 11rem; border-top: 0.75rem solid var(--night); margin-block: 1.5rem 0.25rem; }
+.mini i { flex: 1; min-width: 0; height: var(--h); background: var(--night); border-bottom: 5px solid var(--sun); }
+/* ── Формы ─────────────────────────────────────────────── */
+label { font-weight: 700; display: block; }
+input, select { font: inherit; color: var(--ink); background: var(--raise); border: 1.5px solid var(--soft); border-radius: 4px; padding: 0.6rem 0.75rem; min-height: 3rem; width: 100%; }
+select { appearance: none; padding-right: 2.5rem; background: var(--raise) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%237a879f' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+.subscribe { max-width: var(--read); margin-top: 3.5rem; }
+.home .subscribe { margin-top: 0; }
+.subscribe h2 + p { margin-block: 0.6rem 1.1rem; }
+.subscribe .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: 0.4rem 0.75rem; }
+.subscribe .row input { flex: 1 1 15rem; width: auto; }
+.hp { position: absolute; left: -9999px; }
+
+.site-footer { border-top: 1px solid var(--rule); font-size: 0.9375rem; color: var(--soft); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding-block: 2rem 3rem; }
+.site-footer p { max-width: 32rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.site-footer nav a { padding-block: 0.3rem; }
+
+@media (forced-colors: active) { .sleep { background: CanvasText; forced-color-adjust: none; } }
